@@ -2,6 +2,8 @@ import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
 
 // Social preview: the landing scene as a flat painting. Built at build time; uses the default font.
+// The image URL carries a hash of this file, and LinkedIn caches images by URL. After changing the role or
+// tagline in content/profile.ts, bump the version below so sites fetch the new image. Preview version: 2.
 export const alt = `${profile.name} · ${profile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
