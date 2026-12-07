@@ -13,7 +13,7 @@ const linkedIn = contact.links.find((l) => l.label === "LinkedIn");
 
 export const cv = {
   name: profile.name,
-  role: "Backend Developer",
+  role: profile.role,
   contact: [
     { text: profile.location },
     contact.email ? { text: contact.email, href: `mailto:${contact.email}` } : null,
@@ -24,29 +24,29 @@ export const cv = {
   ].filter(Boolean) as Link[],
 
   summary:
-    "Backend developer from Durban with a BCAD in application development and a BCom in Marketing Management, awarded with distinction. I build APIs, database schemas and CI/CD pipelines. In 2026 I led a team of four through three full builds, including an ordering, booking and shop platform for a Durban restaurant that won all three awards: Best Design, Best Solution and Best Presentation. I also tutor other students.",
+    "Application Development graduate with a second degree in Marketing. Builds web, mobile and real-time apps from start to finish, and is strongest on the back end (databases, APIs and CI/CD). Looking for an internship or junior developer role.",
 
   education: [
     {
-      title: "Bachelor of Computer and Information Science in Application Development (BCAD)",
+      title: "Bachelor of Computer and Information Sciences in Application Development (BCAD)",
       school: "The Independent Institute of Education (The IIE)",
+      note: "Passed with distinction",
       when: "2026",
     },
     {
-      title: "Bachelor of Commerce, Marketing Management",
+      title: "Bachelor of Commerce in Marketing Management (BCom)",
       school: "The Independent Institute of Education (The IIE)",
-      note: "Awarded with distinction",
+      note: "Passed with distinction",
       when: "2023",
     },
   ],
 
   skills: [
-    // Languages: from the projects and Kai's GitHub repos. TODO(kai): add any others (e.g. Python, Java).
-    ["Languages", "C#, Kotlin, JavaScript, TypeScript, SQL (PostgreSQL, PL/pgSQL), Luau, HTML, CSS, PowerShell"],
-    ["Frameworks", ".NET / ASP.NET Core, Node.js, Express, Next.js, React, Expo / React Native, Ktor, WPF"],
+    ["Languages", "C#, Java, Python, JavaScript, TypeScript, Kotlin, SQL"],
+    ["Front end & mobile", "React, Next.js, three.js, Expo / React Native, Android, WPF, HTML, CSS"],
+    ["Back end", "ASP.NET Core, SignalR, Node.js, Express, Ktor, REST APIs"],
     ["Data", "PostgreSQL, Supabase, Firestore, MongoDB"],
-    ["DevOps & cloud", "GitHub Actions, Vercel, Azure, Expo EAS, Git (pull-request workflow)"],
-    ["Design & AI", "REST APIs, UML, data structures, LoRA / QLoRA fine-tuning"],
+    ["Cloud & tools", "Git, GitHub Actions, Docker, Cloudflare, Vercel, Render, Azure, Expo EAS"],
   ] as const,
 
   projects: [
@@ -60,6 +60,16 @@ export const cv = {
         "Built the entire backend for ordering, pool-table bookings and a pro shop, shared by a website, an iOS and Android app and an owner dashboard.",
         "Designed a hybrid data model (13 PostgreSQL tables, 4 Firestore collections) with rules enforced in the database: no double bookings, no overselling, row-level security.",
         "Set up CI/CD on GitHub Actions with reviewed pull requests and required checks, deploying to Vercel and Expo EAS.",
+      ],
+    },
+    {
+      name: "Sleeping Planet",
+      sub: "Personal project · live",
+      when: "2026",
+      stack: "three.js, TypeScript, Vite, ASP.NET Core, SignalR, Vercel, Render",
+      points: [
+        "A 3D globe showing where it is night right now and roughly how many people are asleep. Visitors tap the dark side to send anonymous goodnights that appear for everyone in real time.",
+        "Live at sleeping-planet.vercel.app.",
       ],
     },
     {
@@ -81,18 +91,12 @@ export const cv = {
         "Led a team of four through three increments: secure backend, full MERN app, then DevSecOps and monitoring.",
       ],
     },
-    {
-      name: "DailyClicker",
-      sub: "Personal tool · solo",
-      when: "2026",
-      stack: "Web app, offline-ready, installs on iPhone",
-      points: ["A morning dashboard that opens with my PC: tasks, goals, a quote and an inbox scan that flags what actually matters."],
-    },
   ],
 
   // Smaller projects, one line each.
   more: [
-    { name: "Jester King", what: "AI lab: a small open language model fine-tuned with LoRA, running on my own hardware", when: "2026" },
+    { name: "DailyClicker", what: "Morning dashboard that opens on PC startup with tasks, goals and an inbox scan; works offline and installs on iPhone", when: "2026" },
+    { name: "Smart-X", what: ".NET 10 Minimal API and React dashboard for validating IoT sensor data", when: "2026" },
     // TODO(kai): what you built on Tetherfall.
     { name: "Tetherfall", what: "Roblox extraction tycoon in Luau, co-developed with a friend", when: "2026" },
   ],

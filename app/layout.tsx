@@ -14,9 +14,9 @@ const nunito = Nunito({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Kaiyur Khedun · Backend Developer", template: "%s · Kaiyur Khedun" },
+  title: { default: `${profile.name} · ${profile.role}`, template: `%s · ${profile.name}` },
   description: profile.tagline,
-  openGraph: { type: "website", siteName: profile.name, title: "Kaiyur Khedun · Backend Developer", description: profile.tagline },
+  openGraph: { type: "website", siteName: profile.name, title: `${profile.name} · ${profile.role}`, description: profile.tagline },
   twitter: { card: "summary_large_image" },
 };
 
