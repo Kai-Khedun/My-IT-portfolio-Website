@@ -44,8 +44,8 @@ export const projects: Project[] = [
       { diagram: "capri-system", label: "Fig. 3.1 · System overview", note: "Orange = built by me", hot: true },
       { diagram: "capri-pipeline", label: "Fig. 3.2 · Delivery pipeline", note: "No direct pushes to main" },
     ],
-    // TODO(kai): live site URL (show prominently), plus repo links if public.
-    links: [],
+    // Add the repo links here too if they're public.
+    links: [{ label: "Visit the live site", href: "https://capripizzakitchen.vercel.app" }],
   },
   {
     // TODO(kai): confirm the name. The project folder is called "DailyLicker".

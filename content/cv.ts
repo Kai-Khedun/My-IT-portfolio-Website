@@ -60,6 +60,7 @@ export const cv = {
         "Built the entire backend for ordering, pool-table bookings and a pro shop, shared by a website, an iOS and Android app and an owner dashboard.",
         "Designed a hybrid data model (13 PostgreSQL tables, 4 Firestore collections) with rules enforced in the database: no double bookings, no overselling, row-level security.",
         "Set up CI/CD on GitHub Actions with reviewed pull requests and required checks, deploying to Vercel and Expo EAS.",
+        "Live at capripizzakitchen.vercel.app.",
       ],
     },
     {

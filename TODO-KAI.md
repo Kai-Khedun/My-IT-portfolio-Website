@@ -2,7 +2,7 @@
 
 Each item is also marked `TODO(kai)` in code. Until it's filled in, the site shows nothing (or a neutral fallback) in its place.
 
-1. **Capri live site URL** (and repo links, if public). `content/projects.ts` → `capri.links`. Shown prominently on the Capri page once added.
+1. ~~Capri live site URL~~: done (capripizzakitchen.vercel.app). Add repo links to `capri.links` too if the repos ever go public.
 2. ~~Email and LinkedIn~~: done (kaikhedun@gmail.com and linkedin.com/in/kaiyur-khedun-32215a2b4).
 3. ~~BCom institution and year~~: done from your certificate (Bachelor of Commerce, Marketing Management, with distinction, The IIE, 2023). **Still needed: the year of your Google IT Support certificate, and the exact title and year of your Control4 certificate** (`content/cv.ts` → `certifications`).
 4. ~~Exact name of the Computer Science degree~~: Bachelor of Computer and Information Sciences in Application Development (BCAD), passed with distinction. Check the year (2026) matches your certificate when you get it.
