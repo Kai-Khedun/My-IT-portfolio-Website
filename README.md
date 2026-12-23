@@ -33,7 +33,7 @@ npm start
 npm run test:e2e
 ```
 
-Builds the site, serves it on port 3100 and runs the smoke test (`tests/smoke.spec.ts`) in your installed Microsoft Edge: home loads, the project ring reaches card 6, `/cv` renders, nothing scrolls sideways at 390px, and reduced motion shows plain content.
+Builds the site, serves it on port 3100 and runs the smoke test (`tests/smoke.spec.ts`) in your installed Microsoft Edge: home loads, the project ring reaches the last card, Redline's page has its picture and links, `/cv` renders, nothing scrolls sideways at 390px, and reduced motion shows plain content.
 
 ## CV PDF
 
@@ -45,7 +45,7 @@ npm run cv:pdf
 
 ## Edit content
 
-All copy lives in `content/`: `profile.ts` (intro, about, contact), `projects.ts` (the six work cards and case pages) and `cv.ts`.
+All copy lives in `content/`: `profile.ts` (intro, about, contact), `projects.ts` (the seven work cards and case pages) and `cv.ts`.
 Anything still missing is marked `TODO(kai)` in code and listed in `TODO-KAI.md`.
 
 ## Deploy

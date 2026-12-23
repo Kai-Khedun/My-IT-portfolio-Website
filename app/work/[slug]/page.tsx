@@ -5,7 +5,7 @@ import { Diagram } from "@/components/Diagram";
 import { Cover } from "@/components/Ring/ProjectCard";
 import { projects } from "@/content/projects";
 
-export const dynamicParams = false; // only the six projects exist; anything else is a 404
+export const dynamicParams = false; // only the projects in content/projects.ts exist; anything else is a 404
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -65,7 +65,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         </header>
 
         <div className="case-cover">
-          <Cover p={p} />
+          <Cover p={p} sizes="(max-width: 1280px) 100vw, 1280px" />
         </div>
 
         <div className="case-grid">

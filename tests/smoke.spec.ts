@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// The four checks from the brief: home loads, the project ring reaches card 6, /cv renders,
+// The four checks from the brief: home loads, the project ring reaches the last card, /cv renders,
 // and nothing scrolls sideways at 390px. Plus reduced motion, which must show plain content.
 
 const noOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -23,19 +23,31 @@ test("home loads: intro finishes, name and world are there, no errors", async ({
   expect(errors).toEqual([]);
 });
 
-test("project ring reaches card 6 and opens it", async ({ page }) => {
+test("project ring starts on Redline, reaches card 7 and opens it", async ({ page }) => {
   await page.goto("/#work");
   const count = page.locator(".orbit-count");
-  await expect(count).toHaveText(/01\s*\/\s*06/);
+  await expect(count).toHaveText(/01\s*\/\s*07/);
+  await expect(page.locator(".orbit-item.is-active .pcard-title")).toHaveText("Redline");
   const next = page.locator(".orbit-controls [data-go='1']");
-  for (let i = 2; i <= 6; i++) {
+  for (let i = 2; i <= 7; i++) {
     await next.click();
-    await expect(count).toHaveText(new RegExp(`0${i}\\s*/\\s*06`), { timeout: 10_000 });
+    await expect(count).toHaveText(new RegExp(`0${i}\\s*/\\s*07`), { timeout: 10_000 });
   }
   await expect(page.locator(".orbit-item.is-active .pcard-title")).toHaveText("Jester King");
   await page.locator(".orbit-item.is-active .pcard-link").click();
   await expect(page).toHaveURL(/\/work\/jester-king$/);
   await expect(page.getByRole("heading", { level: 1, name: "Jester King" })).toBeVisible();
+});
+
+test("Redline's page shows its picture and links to the live demo and the code", async ({ page }) => {
+  const errors = watchErrors(page);
+  await page.goto("/work/redline");
+  await expect(page.getByRole("heading", { level: 1, name: "Redline" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open the live demo" })).toHaveAttribute("href", "https://kai-khedun.github.io/redline/");
+  await expect(page.getByRole("link", { name: "See the code" })).toHaveAttribute("href", "https://github.com/Kai-Khedun/redline");
+  const cover = page.locator(".case-cover img");
+  await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  expect(errors).toEqual([]);
 });
 
 test("/cv renders the paper CV", async ({ page }) => {
@@ -47,7 +59,7 @@ test("/cv renders the paper CV", async ({ page }) => {
 
 test("no horizontal overflow at 390px", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ["/", "/cv", "/work/capri", "/work/tetherfall"]) {
+  for (const path of ["/", "/cv", "/work/redline", "/work/capri", "/work/tetherfall"]) {
     await page.goto(path);
     expect(await noOverflow(page), path).toBe(0);
   }
@@ -60,7 +72,7 @@ test("reduced motion: no veil, no pinning, cards as a list", async ({ browser })
   await expect(page.locator("html")).not.toHaveClass(/intro/);
   await expect(page.locator(".pin-spacer")).toHaveCount(0);
   await expect(page.locator(".orbit-on")).toHaveCount(0);
-  await expect(page.locator(".pcard")).toHaveCount(6);
+  await expect(page.locator(".pcard")).toHaveCount(7);
   await expect(page.locator(".pcard").first()).toBeVisible();
   await ctx.close();
 });

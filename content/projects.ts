@@ -22,6 +22,30 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "redline",
+    type: "Personal project",
+    status: "Live demo",
+    title: "Redline",
+    line: "Tells a football coach which players to talk to today, and why",
+    role: "Solo · design and build",
+    when: "Dec 2026",
+    summary:
+      "Redline compares each footballer with their own normal, never with the rest of the squad, and tells the coach in plain words who to check in with this morning. The science behind it is one switch away. The club and its players are made up. The match in the replay is real, from open tracking data.",
+    built: [
+      "An analytics engine in C# for training load, wellness, jump tests and GPS running, with every formula checked against an answer worked out by hand",
+      "A real match replayed in a 3D stadium, with distance, speed and sprints worked out from the players' positions",
+      "Privacy enforced by the server: a coach who asks for medical details is refused, and players can withdraw their consent at any time",
+      "A live demo with no server behind it: the same C# engine runs in the visitor's own browser",
+      "More than 400 automated tests, run on GitHub Actions with every change",
+    ],
+    stack: ["C#", ".NET 10", "PostgreSQL", "SignalR", "WebAssembly", "React", "TypeScript", "three.js", "Docker", "GitHub Actions"],
+    figures: [{ diagram: "redline-engine", label: "Fig. 3.1 · One engine, two ways to run it", note: "Solo build" }],
+    links: [
+      { label: "Open the live demo", href: "https://kai-khedun.github.io/redline/" },
+      { label: "See the code", href: "https://github.com/Kai-Khedun/redline" },
+    ],
+  },
+  {
     slug: "capri",
     type: "Client project",
     status: "Client project",
@@ -41,8 +65,8 @@ export const projects: Project[] = [
     ],
     stack: ["Supabase", "PostgreSQL", "Firestore", "Next.js", "Expo", "GitHub Actions", "Vercel"],
     figures: [
-      { diagram: "capri-system", label: "Fig. 3.1 · System overview", note: "Orange = built by me", hot: true },
-      { diagram: "capri-pipeline", label: "Fig. 3.2 · Delivery pipeline", note: "No direct pushes to main" },
+      { diagram: "capri-system", label: "Fig. 3.2 · System overview", note: "Orange = built by me", hot: true },
+      { diagram: "capri-pipeline", label: "Fig. 3.3 · Delivery pipeline", note: "No direct pushes to main" },
     ],
     // Add the repo links here too if they're public.
     links: [{ label: "Visit the live site", href: "https://capripizzakitchen.vercel.app" }],
@@ -64,7 +88,7 @@ export const projects: Project[] = [
       "Installs on my iPhone home screen and works offline and online",
     ],
     stack: ["Web app", "iPhone home screen", "Offline-ready"],
-    figures: [{ diagram: "daily-boot", label: "Fig. 3.3 · Boot sequence", note: "Solo build" }],
+    figures: [{ diagram: "daily-boot", label: "Fig. 3.4 · Boot sequence", note: "Solo build" }],
     links: [],
   },
   {
@@ -85,7 +109,7 @@ export const projects: Project[] = [
     ],
     stack: ["Kotlin", "Ktor", "Android", "Azure"],
     figures: [
-      { diagram: "curbside-monorepo", label: "Fig. 3.4 · Monorepo and catch model", note: "Orange = built by me", hot: true },
+      { diagram: "curbside-monorepo", label: "Fig. 3.5 · Monorepo and catch model", note: "Orange = built by me", hot: true },
     ],
     links: [],
   },
@@ -105,7 +129,7 @@ export const projects: Project[] = [
       "Led the team of four across all three parts",
     ],
     stack: ["Node.js", "Express", "React", "MongoDB"],
-    figures: [{ diagram: "hustle-plan", label: "Fig. 3.5 · Build plan and branch rules", note: "Team of four" }],
+    figures: [{ diagram: "hustle-plan", label: "Fig. 3.6 · Build plan and branch rules", note: "Team of four" }],
     links: [],
   },
   {

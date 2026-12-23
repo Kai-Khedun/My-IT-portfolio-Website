@@ -71,10 +71,10 @@ export function CoverArt({ slug }: { slug: string }) {
   );
 }
 
-/** Screenshot if Kai has added one, otherwise the painted sky. */
-export function Cover({ p }: { p: Project }) {
+/** Screenshot if Kai has added one, otherwise the painted sky. `sizes` tells the browser how wide it will be shown. */
+export function Cover({ p, sizes = "(max-width: 640px) 80vw, 420px" }: { p: Project; sizes?: string }) {
   const shot = publicFile(`/work/${p.slug}/cover.webp`);
-  return shot ? <Image src={shot} alt="" fill sizes="(max-width: 640px) 80vw, 420px" className="object-cover" /> : <CoverArt slug={p.slug} />;
+  return shot ? <Image src={shot} alt="" fill sizes={sizes} className="object-cover" /> : <CoverArt slug={p.slug} />;
 }
 
 export function ProjectCard({ p, i }: { p: Project; i: number }) {

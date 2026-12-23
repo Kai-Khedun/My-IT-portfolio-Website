@@ -2,12 +2,43 @@
 // Arrowheads (#ar, #arh) come from <ArrowDefs/>, rendered once in the root layout.
 import type { ReactNode } from "react";
 
-export type DiagramId = "capri-system" | "capri-pipeline" | "daily-boot" | "curbside-monorepo" | "hustle-plan";
+export type DiagramId = "redline-engine" | "capri-system" | "capri-pipeline" | "daily-boot" | "curbside-monorepo" | "hustle-plan";
 
 const AR = "url(#ar)";
 const ARH = "url(#arh)";
 
 const DIAGRAMS: Record<DiagramId, { viewBox: string; title: string; body: ReactNode }> = {
+  "redline-engine": {
+    viewBox: "0 0 660 330",
+    title:
+      "Redline system overview. Squad data, match tracking and a visitor's own run feed one C# engine, which runs on a server in the full version and inside the browser in the live demo.",
+    body: (
+      <>
+        <rect className="box" x="16" y="20" width="190" height="58" rx="3" />
+        <text className="t" x="30" y="44">SQUAD DATA</text>
+        <text className="t2" x="30" y="63">training · wellness · jumps</text>
+        <rect className="box" x="235" y="20" width="190" height="58" rx="3" />
+        <text className="t" x="249" y="44">MATCH TRACKING</text>
+        <text className="t2" x="249" y="63">open data from a real match</text>
+        <rect className="box" x="454" y="20" width="190" height="58" rx="3" />
+        <text className="t" x="468" y="44">YOUR OWN RUN</text>
+        <text className="t2" x="468" y="63">GPX · TCX · CSV</text>
+        <path className="ln" d="M111 78V112H549V78" />
+        <path className="ln" d="M330 78V142" markerEnd={AR} />
+        <rect className="box hot" x="190" y="146" width="280" height="60" rx="3" />
+        <text className="t" x="206" y="171">ANALYTICS ENGINE</text>
+        <text className="t2" x="206" y="190">C# · each player against their own normal</text>
+        <path className="ln hot" d="M330 206V228H175V250" markerEnd={ARH} />
+        <path className="ln hot" d="M330 228H485V250" markerEnd={ARH} />
+        <rect className="box" x="40" y="254" width="270" height="58" rx="3" />
+        <text className="t" x="56" y="278">FULL VERSION · ON A SERVER</text>
+        <text className="t2" x="56" y="297">ASP.NET Core · PostgreSQL · SignalR</text>
+        <rect className="box" x="350" y="254" width="270" height="58" rx="3" />
+        <text className="t" x="366" y="278">LIVE DEMO · IN YOUR BROWSER</text>
+        <text className="t2" x="366" y="297">WebAssembly · nothing to install</text>
+      </>
+    ),
+  },
   "capri-system": {
     viewBox: "0 0 660 430",
     title:

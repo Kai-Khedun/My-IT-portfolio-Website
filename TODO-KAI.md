@@ -8,7 +8,7 @@ Each item is also marked `TODO(kai)` in code. Until it's filled in, the site sho
 4. ~~Exact name of the Computer Science degree~~: Bachelor of Computer and Information Sciences in Application Development (BCAD), passed with distinction. Check the year (2026) matches your certificate when you get it.
 5. **DailyClicker vs DailyLicker:** which is the final name? The site says DailyClicker for now.
 6. ~~Optional photo for the intro~~: no longer needed. The new intro is the road-trip scene.
-7. **Screenshots for project covers**: `public/work/<slug>/cover.webp`. Until then, each project shows its own painted-sky illustration.
+7. **Screenshots for project covers**: `public/work/<slug>/cover.webp`. Redline has one; until then, each other project shows its own painted-sky illustration.
 8. ~~CV as a PDF~~: done. `public/cv/Kaiyur-Khedun-CV.pdf` is now the designed one-page CV (Junior Software Developer). Running `npm run cv:pdf` would replace it with a print of `/cv`, so only do that if you want the plain version back.
 9. **Domain name**, and whether to reuse the existing Vercel project. On Vercel the site's address (social previews, sitemap) comes from the production domain automatically; add a custom domain there, or set `NEXT_PUBLIC_SITE_URL` (`lib/site.ts`).
 10. Keep or delete `legacy/` (the old Berserk site) once the new one is live?
